@@ -1,0 +1,82 @@
+###############################################
+# -- Thinstation runtime configuration --     #
+### -- Profil: wyse3040-extended            ###
+###############################################
+#
+# Wird im Image fest verankert. Alle Werte sind Beispiele/Platzhalter
+# und müssen für die eigene Umgebung angepasst werden.
+# Keine echten Zugangsdaten, Server-IPs oder privaten Hostnamen hier eintragen.
+#
+
+## --- General Options ---
+AUDIO_LEVEL=67
+MIC_LEVEL=0
+TIME_ZONE="Europe/Berlin"
+SYSLOG_SERVER=local
+BIND_MOUNT0="home:/root"
+BIND_MOUNT1="boot:/boot"
+CUSTOM_CONFIG=Off
+RECONNECT_PROMPT=On
+NO_SESSION=POWEROFF
+
+## --- Session Defaults ---
+AUTOSTART=On
+ICONMODE=AUTO
+ALWAYS_ENTER_SERVER=Off
+ALLOW_EXIT=Off
+
+## --- Session Details ---
+# SESSION_0: FreeRDP/RDP Hauptverbindung (Platzhalter-Server!)
+SESSION_0_TITLE="RDP-Verbindung"
+SESSION_0_TYPE=freerdp
+SESSION_0_AUTOSTART=On
+SESSION_0_FREERDP_SERVER=192.0.2.1          # <-- Beispiel-IP (TEST-NET), ersetzen!
+SESSION_0_FREERDP_USER=tsuser               # <-- Platzhalter, ersetzen!
+SESSION_0_FREERDP_PASS_ENABLE=true
+SESSION_0_FREERDP_OPTIONS="/bpp:16 +drives +fonts +aero /cert:ignore"
+
+# SESSION_1: ThinLinc (Cendio) - Platzhalter-Server!
+SESSION_1_TITLE="ThinLinc"
+SESSION_1_TYPE=thinlinc
+SESSION_1_AUTOSTART=Off
+SESSION_1_THINLINC_SERVER=192.0.2.2         # <-- Beispiel-IP (TEST-NET), ersetzen!
+SESSION_1_THINLINC_USER=tsuser              # <-- Platzhalter, ersetzen!
+# SESSION_1_THINLINC_PASS_ENABLE=true        # Passwortabfrage (kein Klartext im Image)
+
+# SESSION_2: SPICE/virt-viewer für Proxmox-Konsole
+SESSION_2_TITLE="Proxmox SPICE"
+SESSION_2_TYPE=spice
+SESSION_2_AUTOSTART=Off
+SESSION_2_SPICE_HOST=192.0.2.3              # <-- Beispiel-IP (TEST-NET), ersetzen!
+SESSION_2_SPICE_PORT=5900
+
+# SESSION_3: Chrome Browser (Proxmox-Web-Interface)
+SESSION_3_TITLE="Chrome"
+SESSION_3_TYPE=chrome
+SESSION_3_AUTOSTART=Off
+SESSION_3_CHROME_HOMEPAGE=https://192.0.2.4:8006  # <-- Beispiel-IP (TEST-NET), ersetzen!
+
+## --- Networking (NetworkManager) ---
+NET_USE=BOTH
+NET_USE_DHCP=on
+NET_HOSTNAME=wyse3040-*
+NET_IPV4_MODE=auto
+NET_IPV6_MODE=auto
+
+## --- WLAN (Wyse 3040) ---
+# WIRELESS_ESSID="Ihr-WLAN-Name"             # <-- Platzhalter, ersetzen!
+# WIRELESS_WPAKEY="Ihr-WLAN-Schluessel"      # <-- Platzhalter, ersetzen! Nicht ins Git committen.
+# WIRELESS_MODE="managed"
+
+## --- Locales / Time ---
+LOCALE=en_US
+TIME_ZONE="Europe/Berlin"
+NET_TIME_SERVER=0.europe.pool.ntp.org
+
+## --- Misc ---
+NET_TELNETD_ENABLED=OFF
+TFTP_BLOCKSIZE=1024
+SCREEN_BLANK_TIME=0
+SCREEN_STANDBY_TIME=0
+SCREEN_SUSPEND_TIME=0
+SCREEN_OFF_TIME=0

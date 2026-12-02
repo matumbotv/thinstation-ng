@@ -1,0 +1,156 @@
+################################################
+### ---     Thinstation Build Config     --- ###
+### ---  Profil: wyse3040-extended         --- ###
+################################################
+#
+# Komfort-Image für Dell Wyse 3040 (x86_64). Baut auf wyse3040-minimal auf
+# und adicioniert: Browser (Chrome), ThinLinc Client, SPICE/virt-viewer,
+# NetworkManager für Ethernet + WLAN.
+#
+# Hinweis: ThinLinc ist kommerziell (Cendio) und erfordert eine eigene Lizenz.
+# Moonlight ist nicht im Repository vorhanden und wurde bewusst nicht aufgenommen.
+#
+
+########################################################
+### --- Machine Modules to include in boot image --- ###
+########################################################
+machine qemu
+
+################################################
+### --- Modules to include in boot image --- ###
+################################################
+# Filesystem
+module ext4
+module vfat
+module isofs
+module fuse
+module usb-storage
+
+# Storage / Disk
+module ahci
+module sd_mod
+module libata
+module scsi_mod
+
+# Netzwerk - Ethernet
+module e1000e
+module r8169
+
+# Netzwerk - WLAN
+module iwlwifi
+module iwlmvm
+module mac80211
+module cfg80211
+
+# Grafik / Audio
+module snd-hda-intel
+module snd-hda-codec
+module snd-hda-core
+module drm
+module drm_kms_helper
+
+#########################################
+### --- Hardware-related Packages --- ###
+#########################################
+package acpi
+
+####################################
+### --- ThinStation Packages --- ###
+####################################
+
+#####################
+### --- Sound --- ###
+#####################
+package alsa
+package pipewire
+
+##########################
+### --- Networking --- ###
+##########################
+package networkmanager    # Moderne Netzwerk-Verwaltung (Ethernet + WLAN)
+package wireless          # WLAN-Tools
+package wpa_supplicant    # WPA/WPA2 Supplicant für WLAN
+
+###############################
+### --- Network Clients --- ###
+###############################
+package ssh               # SSH Client für Administration
+
+#########################
+### --- Utilities --- ###
+#########################
+package sudo              # Privilegierte Befehlsausführung
+package nano              # Leichter Texteditor
+
+############################
+### --- Applications --- ###
+############################
+package chrome            # Google Chrome Browser (Proxmox-Web-Interface, Web-Apps)
+# package firefox         # Alternative: Firefox (auskommentiert, Chrome bevorzugt)
+
+###########################################
+### --- Remote Desktop Applications --- ###
+###########################################
+package freerdp           # RDP Client
+package thinlinc          # Cendio ThinLinc Client (benötigt eigene Lizenz!)
+package spice             # SPICE / virt-viewer für Proxmox VM-Konsole
+
+#######################
+### --- Xorg --- ### ###
+#######################
+package xorg7
+# package xorg7-intel     # Optional: Intel GPU-Treiber
+# package xorg7-amdgpu    # Optional: AMD GPU-Treiber
+package xorg7-qxl
+
+###############################
+### --- Window Managers --- ###
+###############################
+package xfwm4
+package terminal
+package thunar              # Dateimanager für XFCE
+package lightdm             # Display Manager (grafischer Login)
+
+########################################
+### --- Fonts, Icons, and Themes --- ###
+########################################
+package fonts-TTF-liberation
+package fonts-TTF-noto
+package icons-hicolor
+package icons-gnome
+package icons-adwaita
+package gtk-theme-adwaita
+
+######################################
+### --- Build Control Settings --- ###
+######################################
+param desktop        file:./backgrounds/Hive_Lite.jpg
+param grubtheme      "default"
+param tsuser         tsuser
+param tsuserpasswd   pleasechangeme
+param rootpasswd     pleasechangeme
+param defaultconfig  thinstation.conf.buildtime
+param basename       thinstation
+param basepath       wyse3040/7.4/extended
+param hardlinkfs     true
+param sametimestmp   true
+param haltonerror    false
+param bootverbosity  3
+param fastboot       lotsofmem
+param squashopt      "-comp xz"
+param initrdcmd      "xz"
+param bootlogo       true
+param kernelcmdline "selinux=0 vt.global_cursor_default=0 loglevel=3 udev.log_priority=3 systemd.show_status=false rd.systemd.show_status=false quiet"
+param allfirmware    true
+param blacklist      "snd-pcsp.ko pcspkr.ko"
+param downloads      /downloads
+
+########################################
+### --- Locales --- ###
+########################################
+package locale-en_US
+
+########################################
+### --- Date and Time --- ###
+########################################
+package ntpd

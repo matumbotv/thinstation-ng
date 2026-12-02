@@ -1,0 +1,164 @@
+################################################
+### ---     Thinstation Build Config     --- ###
+### ---  Profil: wyse3040-minimal         --- ###
+################################################
+#
+# Schlankes Basis-Image für Dell Wyse 3040 (x86_64).
+# Enthält: Ethernet + WLAN (DHCP), FreeRDP/RDP, Xorg + einfacher Window-Manager.
+# Kein Browser, kein ThinLinc, kein Moonlight. Keine dauerhaften lokalen Daten.
+#
+# Aktivieren: . kopieren/verlinken als aktive Build-Konfiguration und ./build ausführen.
+#
+
+########################################################
+### --- Machine Modules to include in boot image --- ###
+########################################################
+# Hinweis: Es existiert noch kein fertiges "wyse3040"-Machine-Profil.
+# Das qemu-Profil dient als Platzhalter. Für den echten Wyse 3040 muss ein
+# entsprechendes Machine-Profil unter ts/build/machine/wyse3040/ angelegt
+# und hier referenziert werden (siehe Dokumentation).
+#
+machine qemu
+
+################################################
+### --- Modules to include in boot image --- ###
+################################################
+# Filesystem
+module ext4
+module vfat
+module isofs
+module fuse
+module usb-storage
+
+# Storage / Disk
+module ahci
+module sd_mod
+module libata
+module scsi_mod
+
+# Netzwerk - Ethernet (generisch, deckt die meisten Dell/Wyse-Adapter ab)
+module e1000e
+module r8169
+
+# Netzwerk - WLAN (Wyse 3040 WLAN-Karte)
+module iwlwifi
+module iwlmvm
+module mac80211
+module cfg80211
+
+# Grafik / Audio (generisch, wird bei Bedarf durch xorg7-Pakete ergänzt)
+module snd-hda-intel
+module snd-hda-codec
+module snd-hda-core
+module drm
+module drm_kms_helper
+
+#########################################
+### --- Hardware-related Packages --- ###
+#########################################
+package acpi
+
+####################################
+### --- ThinStation Packages --- ###
+####################################
+# Keine zusätzlichen Laufzeit-Pakete im Minimal-Image.
+
+#####################
+### --- Sound --- ###
+#####################
+package alsa
+package pipewire
+
+#####################
+### --- Video --- ###
+#####################
+# Keine Multimedia-Codecs im Minimal-Image.
+
+##########################
+### --- Networking --- ###
+##########################
+package autonet           # Legacy automatische Netzwerk-Konfiguration (DHCP)
+package wireless          # WLAN-Tools
+package wpa_supplicant    # WPA/WPA2 Supplicant für WLAN
+# package networkmanager   # Alternative: NetworkManager (siehe extended-Profil)
+
+###############################
+### --- Network Clients --- ###
+###############################
+# package ssh
+# package wget
+# package curl
+
+#########################
+### --- Utilities --- ###
+#########################
+# Keine zusätzlichen Dienstprogramme im Minimal-Image.
+
+############################
+### --- Applications --- ###
+############################
+# Keine Browser-Anwendungen im Minimal-Image.
+
+###########################################
+### --- Remote Desktop Applications --- ###
+###########################################
+package freerdp           # RDP Client (Hauptverbindung)
+# package thinlinc        # Nicht im Minimal-Image (siehe extended)
+# package spice           # Nicht im Minimal-Image (siehe extended)
+
+#######################
+### --- Xorg --- ### ###
+#######################
+package xorg7             # X.Org Server und Core-Utilities mit KMS-Treibern
+# package xorg7-intel     # Optional: Intel GPU-Treiber (falls am Wyse verbaut)
+# package xorg7-amdgpu    # Optional: AMD GPU-Treiber (falls am Wyse verbaut)
+package xorg7-qxl         # QXL-Treiber (hilfreich für QEMU/Proxmox-Test)
+
+###############################
+### --- Window Managers --- ###
+###############################
+package xfwm4             # Leichtgewichtiger Window-Manager
+package terminal          # Terminal-Emulator für XFCE
+
+########################################
+### --- Fonts, Icons, and Themes --- ###
+########################################
+package fonts-TTF-liberation
+package fonts-TTF-noto
+package icons-hicolor
+package icons-adwaita
+package gtk-theme-adwaita
+
+######################################
+### --- Build Control Settings --- ###
+######################################
+param desktop        file:./backgrounds/Hive_Lite.jpg
+param grubtheme      "default"
+param tsuser         tsuser
+param tsuserpasswd   pleasechangeme
+param rootpasswd     pleasechangeme
+param defaultconfig  thinstation.conf.buildtime
+param basename       thinstation
+param basepath       wyse3040/7.4/minimal
+param hardlinkfs     true
+param sametimestmp   true
+param haltonerror    false
+param bootverbosity  3
+param fastboot       lotsofmem
+param squashopt      "-comp xz"
+param initrdcmd      "xz"
+param bootlogo       true
+param kernelcmdline "selinux=0 vt.global_cursor_default=0 loglevel=3 udev.log_priority=3 systemd.show_status=false rd.systemd.show_status=false quiet"
+param allfirmware    true
+param blacklist      "snd-pcsp.ko pcspkr.ko"
+param downloads      /downloads
+
+########################################
+### --- Locales --- ###
+########################################
+package locale-en_US
+
+########################################
+### --- Date and Time --- ###
+########################################
+# package ntpd
